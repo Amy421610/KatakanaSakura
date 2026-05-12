@@ -288,6 +288,13 @@ body {
   position: relative; z-index: 1;
 }
 
+.menu-footer-text {
+  font-size: 0.75rem;
+  color: var(--rose-light);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
 /* ════════════════════════════════════════════════
    TOPBAR
 ════════════════════════════════════════════════ */

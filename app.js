@@ -1,26 +1,439 @@
 /* ════════════════════════════════════════════════
-   KATAKANA DATA
+   KATAKANA DATA — mnemotecnias y ejemplos incluidos
 ════════════════════════════════════════════════ */
 const KATAKANA = [
-  { kana: 'ア', romaji: 'a' },   { kana: 'イ', romaji: 'i' },   { kana: 'ウ', romaji: 'u' },
-  { kana: 'エ', romaji: 'e' },   { kana: 'オ', romaji: 'o' },
-  { kana: 'カ', romaji: 'ka' },  { kana: 'キ', romaji: 'ki' },  { kana: 'ク', romaji: 'ku' },
-  { kana: 'ケ', romaji: 'ke' },  { kana: 'コ', romaji: 'ko' },
-  { kana: 'サ', romaji: 'sa' },  { kana: 'シ', romaji: 'shi' }, { kana: 'ス', romaji: 'su' },
-  { kana: 'セ', romaji: 'se' },  { kana: 'ソ', romaji: 'so' },
-  { kana: 'タ', romaji: 'ta' },  { kana: 'チ', romaji: 'chi' }, { kana: 'ツ', romaji: 'tsu' },
-  { kana: 'テ', romaji: 'te' },  { kana: 'ト', romaji: 'to' },
-  { kana: 'ナ', romaji: 'na' },  { kana: 'ニ', romaji: 'ni' },  { kana: 'ヌ', romaji: 'nu' },
-  { kana: 'ネ', romaji: 'ne' },  { kana: 'ノ', romaji: 'no' },
-  { kana: 'ハ', romaji: 'ha' },  { kana: 'ヒ', romaji: 'hi' },  { kana: 'フ', romaji: 'fu' },
-  { kana: 'ヘ', romaji: 'he' },  { kana: 'ホ', romaji: 'ho' },
-  { kana: 'マ', romaji: 'ma' },  { kana: 'ミ', romaji: 'mi' },  { kana: 'ム', romaji: 'mu' },
-  { kana: 'メ', romaji: 'me' },  { kana: 'モ', romaji: 'mo' },
-  { kana: 'ヤ', romaji: 'ya' },  { kana: 'ユ', romaji: 'yu' },  { kana: 'ヨ', romaji: 'yo' },
-  { kana: 'ラ', romaji: 'ra' },  { kana: 'リ', romaji: 'ri' },  { kana: 'ル', romaji: 'ru' },
-  { kana: 'レ', romaji: 're' },  { kana: 'ロ', romaji: 'ro' },
-  { kana: 'ワ', romaji: 'wa' },  { kana: 'ヲ', romaji: 'wo' },  { kana: 'ン', romaji: 'n' }
+  {
+    kana: 'ア', romaji: 'a',
+    mnemotecnia: 'Parece la letra "A" con las patas abiertas, lista para decir ¡Ahh!',
+    ejemplos: [
+      { palabra: 'アイス', significado: 'helado (ice)' },
+      { palabra: 'アニメ', significado: 'anime' },
+      { palabra: 'アップル', significado: 'manzana (apple)' },
+    ]
+  },
+  {
+    kana: 'イ', romaji: 'i',
+    mnemotecnia: 'Dos palitos inclinados como dos personas diciendo "¡Eee!" juntas.',
+    ejemplos: [
+      { palabra: 'イチゴ', significado: 'fresa' },
+      { palabra: 'インク', significado: 'tinta (ink)' },
+      { palabra: 'イギリス', significado: 'Inglaterra' },
+    ]
+  },
+  {
+    kana: 'ウ', romaji: 'u',
+    mnemotecnia: 'Una "U" con sombrero. El sombrero le dice "¡Uuu!" de frío.',
+    ejemplos: [
+      { palabra: 'ウール', significado: 'lana (wool)' },
+      { palabra: 'ウイルス', significado: 'virus' },
+      { palabra: 'ウサギ', significado: 'conejo' },
+    ]
+  },
+  {
+    kana: 'エ', romaji: 'e',
+    mnemotecnia: 'Una "E" girada: dos líneas horizontales unidas por una barra, como una escalera.',
+    ejemplos: [
+      { palabra: 'エアコン', significado: 'aire acondicionado' },
+      { palabra: 'エレベーター', significado: 'elevador' },
+      { palabra: 'エコ', significado: 'eco, ecológico' },
+    ]
+  },
+  {
+    kana: 'オ', romaji: 'o',
+    mnemotecnia: 'Una persona con los brazos abiertos diciendo "¡Oh!" de sorpresa.',
+    ejemplos: [
+      { palabra: 'オレンジ', significado: 'naranja (orange)' },
+      { palabra: 'オフィス', significado: 'oficina' },
+      { palabra: 'オーブン', significado: 'horno' },
+    ]
+  },
+  {
+    kana: 'カ', romaji: 'ka',
+    mnemotecnia: 'Parece un cuchillo (KAtana) cortando hacia abajo. ¡Kaaa!',
+    ejemplos: [
+      { palabra: 'カメラ', significado: 'cámara' },
+      { palabra: 'カフェ', significado: 'café' },
+      { palabra: 'カード', significado: 'tarjeta (card)' },
+    ]
+  },
+  {
+    kana: 'キ', romaji: 'ki',
+    mnemotecnia: 'Una llave (KEY en inglés → ki) con dientes. ¡Es la llave maestra!',
+    ejemplos: [
+      { palabra: 'キッチン', significado: 'cocina (kitchen)' },
+      { palabra: 'キャット', significado: 'gato (cat)' },
+      { palabra: 'キャンプ', significado: 'campamento' },
+    ]
+  },
+  {
+    kana: 'ク', romaji: 'ku',
+    mnemotecnia: 'Un pico de pájaro abierto diciendo "¡Cuuu!" como el cuco del reloj.',
+    ejemplos: [
+      { palabra: 'クラス', significado: 'clase' },
+      { palabra: 'クッキー', significado: 'galleta (cookie)' },
+      { palabra: 'クリーム', significado: 'crema (cream)' },
+    ]
+  },
+  {
+    kana: 'ケ', romaji: 'ke',
+    mnemotecnia: 'Un poste con dos brazos extendidos, como una "K" que dice "¡Keh!"',
+    ejemplos: [
+      { palabra: 'ケーキ', significado: 'pastel (cake)' },
+      { palabra: 'ケータイ', significado: 'teléfono celular' },
+      { palabra: 'ケチャップ', significado: 'catsup' },
+    ]
+  },
+  {
+    kana: 'コ', romaji: 'ko',
+    mnemotecnia: 'Dos líneas en ángulo recto, como una esquina (COrner). ¡Ko!',
+    ejemplos: [
+      { palabra: 'コーヒー', significado: 'café (coffee)' },
+      { palabra: 'コート', significado: 'abrigo (coat)' },
+      { palabra: 'コンピューター', significado: 'computadora' },
+    ]
+  },
+  {
+    kana: 'サ', romaji: 'sa',
+    mnemotecnia: 'Como la letra "S" con un sombrero y una pata. ¡SAludos!',
+    ejemplos: [
+      { palabra: 'サッカー', significado: 'fútbol (soccer)' },
+      { palabra: 'サラダ', significado: 'ensalada' },
+      { palabra: 'サンドイッチ', significado: 'sándwich' },
+    ]
+  },
+  {
+    kana: 'シ', romaji: 'shi',
+    mnemotecnia: 'Una cara sonriente de lado con tres pecas. ¡SHI-shí, qué feliz!',
+    ejemplos: [
+      { palabra: 'シャツ', significado: 'camisa (shirt)' },
+      { palabra: 'シアター', significado: 'teatro (theater)' },
+      { palabra: 'シュークリーム', significado: 'profiteroles' },
+    ]
+  },
+  {
+    kana: 'ス', romaji: 'su',
+    mnemotecnia: 'Un gancho colgado hacia abajo como el asta de un SUbmarino que emerge.',
+    ejemplos: [
+      { palabra: 'スーパー', significado: 'supermercado' },
+      { palabra: 'スポーツ', significado: 'deporte (sport)' },
+      { palabra: 'スマホ', significado: 'smartphone' },
+    ]
+  },
+  {
+    kana: 'セ', romaji: 'se',
+    mnemotecnia: 'Un poste con un brazo extendido hacia adelante. ¡SElecciona el camino!',
+    ejemplos: [
+      { palabra: 'セーター', significado: 'suéter' },
+      { palabra: 'セール', significado: 'venta, oferta (sale)' },
+      { palabra: 'センター', significado: 'centro (center)' },
+    ]
+  },
+  {
+    kana: 'ソ', romaji: 'so',
+    mnemotecnia: 'Una coma grande inclinada. ¡SOlo una línea y ya! Tan simple como "so".',
+    ejemplos: [
+      { palabra: 'ソファ', significado: 'sofá' },
+      { palabra: 'ソース', significado: 'salsa (sauce)' },
+      { palabra: 'ソロ', significado: 'solo' },
+    ]
+  },
+  {
+    kana: 'タ', romaji: 'ta',
+    mnemotecnia: 'Una figura con los brazos en cruz, como TA-ta dando un abrazo.',
+    ejemplos: [
+      { palabra: 'タクシー', significado: 'taxi' },
+      { palabra: 'タワー', significado: 'torre (tower)' },
+      { palabra: 'タブレット', significado: 'tableta' },
+    ]
+  },
+  {
+    kana: 'チ', romaji: 'chi',
+    mnemotecnia: 'Un número "5" al revés con el sonido CHEE. ¡CHIco!',
+    ejemplos: [
+      { palabra: 'チーズ', significado: 'queso (cheese)' },
+      { palabra: 'チケット', significado: 'boleto (ticket)' },
+      { palabra: 'チョコレート', significado: 'chocolate' },
+    ]
+  },
+  {
+    kana: 'ツ', romaji: 'tsu',
+    mnemotecnia: 'Como シ (shi) pero inclinado hacia otro lado. ¡TSUnami de parecidos!',
+    ejemplos: [
+      { palabra: 'ツアー', significado: 'tour' },
+      { palabra: 'ツナ', significado: 'atún (tuna)' },
+      { palabra: 'ツール', significado: 'herramienta (tool)' },
+    ]
+  },
+  {
+    kana: 'テ', romaji: 'te',
+    mnemotecnia: 'Una antena de TElevisión: línea horizontal arriba y una antena al centro.',
+    ejemplos: [
+      { palabra: 'テレビ', significado: 'televisión (TV)' },
+      { palabra: 'テスト', significado: 'examen (test)' },
+      { palabra: 'テーブル', significado: 'mesa (table)' },
+    ]
+  },
+  {
+    kana: 'ト', romaji: 'to',
+    mnemotecnia: 'Un poste con una astilla apuntando hacia afuera. ¡TOca el poste!',
+    ejemplos: [
+      { palabra: 'トマト', significado: 'tomate' },
+      { palabra: 'トースト', significado: 'tostada (toast)' },
+      { palabra: 'トレーニング', significado: 'entrenamiento' },
+    ]
+  },
+  {
+    kana: 'ナ', romaji: 'na',
+    mnemotecnia: 'Una cruz con rabito, como el nudo de un lazo. ¡NA nudo!',
+    ejemplos: [
+      { palabra: 'ナイフ', significado: 'cuchillo (knife)' },
+      { palabra: 'ナッツ', significado: 'nueces (nuts)' },
+      { palabra: 'ナンバー', significado: 'número (number)' },
+    ]
+  },
+  {
+    kana: 'ニ', romaji: 'ni',
+    mnemotecnia: 'Dos líneas horizontales paralelas. Como el número "2" en japonés. ¡NI = 2!',
+    ejemplos: [
+      { palabra: 'ニュース', significado: 'noticias (news)' },
+      { palabra: 'ニット', significado: 'tejido (knit)' },
+      { palabra: 'ニコチン', significado: 'nicotina' },
+    ]
+  },
+  {
+    kana: 'ヌ', romaji: 'nu',
+    mnemotecnia: 'Una "X" con una cola que cuelga, como fideos (NUdles → noodles) enredados.',
+    ejemplos: [
+      { palabra: 'ヌードル', significado: 'fideos (noodle)' },
+      { palabra: 'ヌード', significado: 'desnudo (nude)' },
+      { palabra: 'ヌエボ', significado: 'nuevo (del español)' },
+    ]
+  },
+  {
+    kana: 'ネ', romaji: 'ne',
+    mnemotecnia: 'Como una persona con bufanda atada al cuello. ¡NE, qué frío!',
+    ejemplos: [
+      { palabra: 'ネット', significado: 'internet, red (net)' },
+      { palabra: 'ネコ', significado: 'gato' },
+      { palabra: 'ネクタイ', significado: 'corbata (necktie)' },
+    ]
+  },
+  {
+    kana: 'ノ', romaji: 'no',
+    mnemotecnia: 'Una diagonal simple, como la barra de "NO" en las señales de prohibición.',
+    ejemplos: [
+      { palabra: 'ノート', significado: 'cuaderno (note)' },
+      { palabra: 'ノック', significado: 'golpe, knock' },
+      { palabra: 'ノイズ', significado: 'ruido (noise)' },
+    ]
+  },
+  {
+    kana: 'ハ', romaji: 'ha',
+    mnemotecnia: 'Dos piernas abiertas, como alguien riendo: ¡HA HA HA!',
+    ejemplos: [
+      { palabra: 'ハンバーガー', significado: 'hamburguesa' },
+      { palabra: 'ハート', significado: 'corazón (heart)' },
+      { palabra: 'ハウス', significado: 'casa (house)' },
+    ]
+  },
+  {
+    kana: 'ヒ', romaji: 'hi',
+    mnemotecnia: 'Una "H" acostada con una sonrisa debajo. ¡HI! dice al saludar.',
+    ejemplos: [
+      { palabra: 'ヒーロー', significado: 'héroe (hero)' },
+      { palabra: 'ヒント', significado: 'pista (hint)' },
+      { palabra: 'ヒーター', significado: 'calentador (heater)' },
+    ]
+  },
+  {
+    kana: 'フ', romaji: 'fu',
+    mnemotecnia: 'Un gancho al revés, como soplar FUerte con los labios fruncidos. ¡Fuuu!',
+    ejemplos: [
+      { palabra: 'フルーツ', significado: 'fruta (fruit)' },
+      { palabra: 'フォーク', significado: 'tenedor (fork)' },
+      { palabra: 'フィルム', significado: 'película (film)' },
+    ]
+  },
+  {
+    kana: 'ヘ', romaji: 'he',
+    mnemotecnia: 'Una montaña pequeña con una sola curva. ¡HElo ahí, tan sencillo!',
+    ejemplos: [
+      { palabra: 'ヘルメット', significado: 'casco (helmet)' },
+      { palabra: 'ヘアー', significado: 'cabello (hair)' },
+      { palabra: 'ヘッドホン', significado: 'audífonos (headphones)' },
+    ]
+  },
+  {
+    kana: 'ホ', romaji: 'ho',
+    mnemotecnia: 'Una cruz con dos palitos al final. ¡HO ho ho! Como Santa Claus con brazos.',
+    ejemplos: [
+      { palabra: 'ホテル', significado: 'hotel' },
+      { palabra: 'ホットドッグ', significado: 'hot dog' },
+      { palabra: 'ホーム', significado: 'hogar, home' },
+    ]
+  },
+  {
+    kana: 'マ', romaji: 'ma',
+    mnemotecnia: 'Un anzuelo con una línea encima. MAMá pesca con cariño.',
+    ejemplos: [
+      { palabra: 'マップ', significado: 'mapa (map)' },
+      { palabra: 'マスク', significado: 'mascarilla (mask)' },
+      { palabra: 'マラソン', significado: 'maratón' },
+    ]
+  },
+  {
+    kana: 'ミ', romaji: 'mi',
+    mnemotecnia: 'Tres líneas cortas como las notas musicales de MI. ¡Do re MI!',
+    ejemplos: [
+      { palabra: 'ミルク', significado: 'leche (milk)' },
+      { palabra: 'ミュージック', significado: 'música (music)' },
+      { palabra: 'ミス', significado: 'error, señorita (miss)' },
+    ]
+  },
+  {
+    kana: 'ム', romaji: 'mu',
+    mnemotecnia: 'Una vaca con la cabeza gacha diciendo "¡MUuu!" como la vaca del campo.',
+    ejemplos: [
+      { palabra: 'ムービー', significado: 'película (movie)' },
+      { palabra: 'ムード', significado: 'ambiente (mood)' },
+      { palabra: 'ムーン', significado: 'luna (moon)' },
+    ]
+  },
+  {
+    kana: 'メ', romaji: 'me',
+    mnemotecnia: 'Una "X" con una rayita arriba, como un ojo que ME mira fijamente.',
+    ejemplos: [
+      { palabra: 'メール', significado: 'correo electrónico (mail)' },
+      { palabra: 'メニュー', significado: 'menú (menu)' },
+      { palabra: 'メダル', significado: 'medalla (medal)' },
+    ]
+  },
+  {
+    kana: 'モ', romaji: 'mo',
+    mnemotecnia: 'Tres líneas como las raíces de un árbol MO-numental. ¡Mo, qué robusto!',
+    ejemplos: [
+      { palabra: 'モデル', significado: 'modelo (model)' },
+      { palabra: 'モンスター', significado: 'monstruo (monster)' },
+      { palabra: 'モバイル', significado: 'móvil (mobile)' },
+    ]
+  },
+  {
+    kana: 'ヤ', romaji: 'ya',
+    mnemotecnia: 'Una "Y" con actitud: patas abiertas y cuerpo firme. ¡YA está lista!',
+    ejemplos: [
+      { palabra: 'ヤード', significado: 'yarda (yard)' },
+      { palabra: 'ヤクルト', significado: 'Yakult (la bebida)' },
+      { palabra: 'ヤング', significado: 'joven (young)' },
+    ]
+  },
+  {
+    kana: 'ユ', romaji: 'yu',
+    mnemotecnia: 'Una "U" con gancho, como un tubo en U por donde corre el YUgo.',
+    ejemplos: [
+      { palabra: 'ユーザー', significado: 'usuario (user)' },
+      { palabra: 'ユニフォーム', significado: 'uniforme (uniform)' },
+      { palabra: 'ユーモア', significado: 'humor (humor)' },
+    ]
+  },
+  {
+    kana: 'ヨ', romaji: 'yo',
+    mnemotecnia: 'Como la letra "E" pero sin el palito de abajo. YO me quedé sin un palo.',
+    ejemplos: [
+      { palabra: 'ヨガ', significado: 'yoga' },
+      { palabra: 'ヨーグルト', significado: 'yogurt' },
+      { palabra: 'ヨット', significado: 'yate (yacht)' },
+    ]
+  },
+  {
+    kana: 'ラ', romaji: 'ra',
+    mnemotecnia: 'Un "7" con un brazo extra. ¡RA-yo que cae del cielo en ángulo!',
+    ejemplos: [
+      { palabra: 'ラーメン', significado: 'ramen' },
+      { palabra: 'ラジオ', significado: 'radio' },
+      { palabra: 'ランチ', significado: 'almuerzo (lunch)' },
+    ]
+  },
+  {
+    kana: 'リ', romaji: 'ri',
+    mnemotecnia: 'Dos palitos, uno con cola. Dos amigos: uno alto, uno con colita. ¡RI-sa!',
+    ejemplos: [
+      { palabra: 'リモコン', significado: 'control remoto (remote control)' },
+      { palabra: 'リスト', significado: 'lista (list)' },
+      { palabra: 'リボン', significado: 'listón (ribbon)' },
+    ]
+  },
+  {
+    kana: 'ル', romaji: 'ru',
+    mnemotecnia: 'Una "L" con una patita curva al fondo, como un río (RUta) que gira.',
+    ejemplos: [
+      { palabra: 'ルーム', significado: 'habitación (room)' },
+      { palabra: 'ルール', significado: 'regla (rule)' },
+      { palabra: 'ルーター', significado: 'router (enrutador)' },
+    ]
+  },
+  {
+    kana: 'レ', romaji: 're',
+    mnemotecnia: 'Una sola línea en ángulo, como el techo de una REcaída. Diagonal limpia.',
+    ejemplos: [
+      { palabra: 'レストラン', significado: 'restaurante (restaurant)' },
+      { palabra: 'レモン', significado: 'limón (lemon)' },
+      { palabra: 'レポート', significado: 'reporte (report)' },
+    ]
+  },
+  {
+    kana: 'ロ', romaji: 'ro',
+    mnemotecnia: 'Un cuadrado abierto, como las ventanas ROmanas en un castillo antiguo.',
+    ejemplos: [
+      { palabra: 'ロボット', significado: 'robot' },
+      { palabra: 'ロッカー', significado: 'casillero (locker)' },
+      { palabra: 'ロマンス', significado: 'romance' },
+    ]
+  },
+  {
+    kana: 'ワ', romaji: 'wa',
+    mnemotecnia: 'Una "W" elegante con un solo arco. ¡WAo! dice al verla tan simplificada.',
+    ejemplos: [
+      { palabra: 'ワイン', significado: 'vino (wine)' },
+      { palabra: 'ワッフル', significado: 'waffle' },
+      { palabra: 'ワールド', significado: 'mundo (world)' },
+    ]
+  },
+  {
+    kana: 'ヲ', romaji: 'wo',
+    mnemotecnia: 'Como オ (o) con un sombrero extra. Solo se usa como partícula gramatical.',
+    ejemplos: [
+      { palabra: 'パンをたべる', significado: 'comer pan (ヲ como partícula)' },
+      { palabra: 'みずをのむ', significado: 'beber agua (ヲ como partícula)' },
+      { palabra: 'ほんをよむ', significado: 'leer un libro (ヲ como partícula)' },
+    ]
+  },
+  {
+    kana: 'ン', romaji: 'n',
+    mnemotecnia: 'Un gancho hacia arriba, como una "n" que terminó de pronunciarse. ¡El último!',
+    ejemplos: [
+      { palabra: 'パン', significado: 'pan (del portugués)' },
+      { palabra: 'レモン', significado: 'limón (lemon)' },
+      { palabra: 'ペン', significado: 'bolígrafo (pen)' },
+    ]
+  },
 ];
+
+/* ════════════════════════════════════════════════
+   HELPERS
+════════════════════════════════════════════════ */
+function getTip(character) {
+  return { mnemotecnia: character.mnemotecnia, ejemplos: character.ejemplos };
+}
+
+function getEndMessage(score) {
+  const total = KATAKANA.length;
+  const pct   = score / total;
+  if (pct === 1)  return '¡Perfecto! Dominaste todos los caracteres. ¡Eres una estrella del katakana! 🌸';
+  if (pct >= 0.8) return `¡Excelente! ${score} de ${total}. Estás muy cerca del dominio total. ¡Sigue así!`;
+  if (pct >= 0.5) return `¡Buen trabajo! ${score} de ${total}. Vas por buen camino. ¡La práctica hace al maestro!`;
+  if (pct >= 0.3) return `${score} de ${total}. ¡No te rindas! Cada repaso te acerca más al dominio.`;
+  return `${score} de ${total}. Los comienzos son difíciles. ¡Vuelve a intentarlo y verás la diferencia!`;
+}
 
 /* ════════════════════════════════════════════════
    STATE
@@ -32,9 +445,6 @@ let state = {
   score: 0,
   timeLeft: 60,
   timerInterval: null,
-  apiKey: '',
-  aiEnabled: false,
-  isDrawing: false,
 };
 
 /* ════════════════════════════════════════════════
@@ -62,104 +472,11 @@ function showView(name) {
 }
 
 /* ════════════════════════════════════════════════
-   API KEY MANAGEMENT
-════════════════════════════════════════════════ */
-function loadApiKey() {
-  const stored = localStorage.getItem('sakura_api_key');
-  if (stored) {
-    state.apiKey = stored;
-    state.aiEnabled = true;
-  }
-}
-
-function showApiModal() {
-  $('api-modal').classList.remove('hidden');
-  $('api-key-input').value = state.apiKey || '';
-  $('api-key-input').focus();
-}
-
-function hideApiModal() {
-  $('api-modal').classList.add('hidden');
-}
-
-$('api-key-save').addEventListener('click', () => {
-  const key = $('api-key-input').value.trim();
-  if (key) {
-    state.apiKey = key;
-    state.aiEnabled = true;
-    localStorage.setItem('sakura_api_key', key);
-  }
-  hideApiModal();
-});
-
-$('api-key-skip').addEventListener('click', () => {
-  state.aiEnabled = false;
-  hideApiModal();
-});
-
-$('btn-api-settings').addEventListener('click', showApiModal);
-
-/* ════════════════════════════════════════════════
-   CLAUDE API
-════════════════════════════════════════════════ */
-async function callClaude(userPrompt, systemPrompt = '') {
-  if (!state.aiEnabled || !state.apiKey) return null;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': state.apiKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: [{ role: 'user', content: userPrompt }],
-      }),
-    });
-
-    const data = await res.json();
-    if (data.error) { console.error('Claude error:', data.error); return null; }
-
-    const text = data.content[0].text.trim();
-    const clean = text.replace(/```json|```/g, '').trim();
-    return JSON.parse(clean);
-  } catch (err) {
-    console.error('Claude API error:', err);
-    return null;
-  }
-}
-
-async function getAiTip(character) {
-  const prompt = `Proporciona una mnemotecnia creativa y 3 palabras de ejemplo en Katakana para el carácter "${character.kana}" (${character.romaji}).
-
-Responde SOLO con JSON válido, sin texto adicional, en este formato exacto:
-{"mnemotecnia": "string", "ejemplos": [{"palabra": "string", "significado": "string"}, {"palabra": "string", "significado": "string"}, {"palabra": "string", "significado": "string"}]}`;
-
-  const system = 'Eres Sakura Sensei, experta en enseñanza de japonés. Tono dulce y motivador. Responde SIEMPRE solo con JSON puro, sin markdown ni texto extra.';
-  return await callClaude(prompt, system);
-}
-
-async function getAiEndMessage(finalScore) {
-  const prompt = `El estudiante terminó su práctica con ${finalScore} puntos de ${KATAKANA.length} posibles. Genera un mensaje corto de aliento en español.
-
-Responde SOLO con JSON válido:
-{"mensaje": "string"}`;
-
-  const data = await callClaude(prompt, 'Eres Sakura Sensei. Responde SIEMPRE solo con JSON puro, sin markdown ni texto extra.');
-  return data ? data.mensaje : null;
-}
-
-/* ════════════════════════════════════════════════
    FEEDBACK
 ════════════════════════════════════════════════ */
 function showFeedback(type) {
   const overlay = $('feedback-overlay');
-  const symbol = $('feedback-symbol');
+  const symbol  = $('feedback-symbol');
   symbol.textContent = type === 'correct' ? '✓' : '✗';
   symbol.style.color = type === 'correct' ? '#16a34a' : '#e11d48';
   overlay.classList.remove('hidden');
@@ -181,10 +498,7 @@ function startTimer() {
   state.timerInterval = setInterval(() => {
     state.timeLeft--;
     updateTimer();
-    if (state.timeLeft <= 0) {
-      clearInterval(state.timerInterval);
-      endGame();
-    }
+    if (state.timeLeft <= 0) { clearInterval(state.timerInterval); endGame(); }
   }, 1000);
 }
 
@@ -194,73 +508,54 @@ function updateTimer() {
   el.classList.toggle('urgent', state.timeLeft < 10);
 }
 
-function stopTimer() {
-  clearInterval(state.timerInterval);
-}
+function stopTimer() { clearInterval(state.timerInterval); }
 
 /* ════════════════════════════════════════════════
    GAME LOGIC
 ════════════════════════════════════════════════ */
-function shuffle(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
 function initGame(mode) {
   stopTimer();
-  state.mode = mode;
-  state.deck = shuffle(KATAKANA);
+  state.mode  = mode;
+  state.deck  = shuffle(KATAKANA);
   state.index = 0;
   state.score = 0;
   $('score-display').textContent = 'Puntos: 0';
 
-  // Hide all mode panels
-  ['mode-learn', 'mode-choice', 'mode-romaji', 'mode-draw'].forEach(id => {
-    $(id).classList.add('hidden');
-  });
-
-  // Hide AI section
-  $('btn-ask-sensei').classList.add('hidden');
+  ['mode-learn', 'mode-choice', 'mode-romaji', 'mode-draw'].forEach(id =>
+    $(id).classList.add('hidden')
+  );
   $('ai-tip-panel').classList.add('hidden');
-  $('ai-loading-game').classList.add('hidden');
-
-  // Timer visibility
   $('timer-display').style.display = mode === 'learn' ? 'none' : '';
 
   showView('game');
-
   if (mode !== 'learn') startTimer();
   renderCurrentCard();
 }
 
 function renderCurrentCard() {
   if (state.index >= state.deck.length) { endGame(); return; }
-
   const item = state.deck[state.index];
 
-  // Reset AI panel
   $('ai-tip-panel').classList.add('hidden');
-  $('ai-loading-game').classList.add('hidden');
-  if (state.aiEnabled) {
-    $('btn-ask-sensei').classList.remove('hidden');
-  } else {
-    $('btn-ask-sensei').classList.add('hidden');
-  }
+  $('btn-ask-sensei').classList.remove('hidden');
 
   if (state.mode === 'learn') {
     $('game-subprompt').textContent = 'Estudiando carácter';
-    $('game-prompt').textContent = item.kana;
-    $('learn-romaji').textContent = item.romaji.toUpperCase();
+    $('game-prompt').textContent    = item.kana;
+    $('learn-romaji').textContent   = item.romaji.toUpperCase();
     $('mode-learn').classList.remove('hidden');
 
   } else if (state.mode === 'quiz_choice') {
     $('game-subprompt').textContent = '¿Cómo suena?';
-    $('game-prompt').textContent = item.kana;
+    $('game-prompt').textContent    = item.kana;
     renderChoices(item);
     $('mode-choice').classList.remove('hidden');
 
   } else if (state.mode === 'quiz_romaji') {
     $('game-subprompt').textContent = 'Escribe el sonido';
-    $('game-prompt').textContent = item.kana;
+    $('game-prompt').textContent    = item.kana;
     const inp = $('romaji-input');
     inp.value = '';
     $('mode-romaji').classList.remove('hidden');
@@ -268,7 +563,7 @@ function renderCurrentCard() {
 
   } else if (state.mode === 'quiz_draw') {
     $('game-subprompt').textContent = 'Dibuja el trazo Sakura';
-    $('game-prompt').textContent = item.romaji.toUpperCase();
+    $('game-prompt').textContent    = item.romaji.toUpperCase();
     $('mode-draw').classList.remove('hidden');
     initDrawCanvas(item.kana);
   }
@@ -277,22 +572,18 @@ function renderCurrentCard() {
 function renderChoices(correctItem) {
   const grid = $('choice-grid');
   grid.innerHTML = '';
-
   let choices = [correctItem.romaji];
   while (choices.length < 4) {
     const r = KATAKANA[Math.floor(Math.random() * KATAKANA.length)].romaji;
     if (!choices.includes(r)) choices.push(r);
   }
-  choices = shuffle(choices);
-
-  choices.forEach(opt => {
+  shuffle(choices).forEach(opt => {
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
     btn.textContent = opt.toUpperCase();
     btn.addEventListener('click', () => {
-      const isCorrect = opt === correctItem.romaji;
-      btn.classList.add(isCorrect ? 'correct' : 'wrong');
-      handleAnswer(isCorrect, btn.closest('.choice-grid'));
+      btn.classList.add(opt === correctItem.romaji ? 'correct' : 'wrong');
+      handleAnswer(opt === correctItem.romaji, btn.closest('.choice-grid'));
     });
     grid.appendChild(btn);
   });
@@ -312,47 +603,31 @@ function handleAnswer(isCorrect, shakeTarget = null) {
 
 function nextCard() {
   state.index++;
-  if (state.index >= state.deck.length) {
-    endGame();
-  } else {
-    // Clear panels before rendering next
-    ['mode-learn', 'mode-choice', 'mode-romaji', 'mode-draw'].forEach(id => {
-      $(id).classList.add('hidden');
-    });
-    renderCurrentCard();
-  }
+  ['mode-learn', 'mode-choice', 'mode-romaji', 'mode-draw'].forEach(id =>
+    $(id).classList.add('hidden')
+  );
+  renderCurrentCard();
 }
 
-async function endGame() {
+function endGame() {
   stopTimer();
-  $('end-score').textContent = state.score;
-  $('end-ai-msg').innerHTML = '<div class="spinner"></div>';
+  $('end-score').textContent  = state.score;
+  $('end-ai-msg').textContent = getEndMessage(state.score);
   showView('end');
-
-  if (state.aiEnabled) {
-    const msg = await getAiEndMessage(state.score);
-    $('end-ai-msg').textContent = msg ? `"${msg}"` : `¡${state.score} puntos! Sigue practicando con Sakura Sensei. 🌸`;
-  } else {
-    $('end-ai-msg').textContent = `¡Excelente sesión! Obtuviste ${state.score} puntos.`;
-  }
 }
 
 /* ════════════════════════════════════════════════
-   ROMAJI INPUT HANDLER
+   ROMAJI INPUT
 ════════════════════════════════════════════════ */
 $('romaji-input').addEventListener('input', (e) => {
   if (state.mode !== 'quiz_romaji') return;
   const val = e.target.value.toLowerCase().trim();
-  const correct = state.deck[state.index].romaji;
-  if (val === correct) {
+  if (val === state.deck[state.index].romaji) {
     e.target.value = '';
     handleAnswer(true);
   }
 });
 
-/* ════════════════════════════════════════════════
-   LEARN NEXT BUTTON
-════════════════════════════════════════════════ */
 $('btn-learn-next').addEventListener('click', () => nextCard());
 
 /* ════════════════════════════════════════════════
@@ -360,87 +635,58 @@ $('btn-learn-next').addEventListener('click', () => nextCard());
 ════════════════════════════════════════════════ */
 function initDrawCanvas(targetKana) {
   const canvas = $('draw-canvas');
-  const ctx = canvas.getContext('2d');
+  const ctx    = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = 14;
-  ctx.strokeStyle = '#e11d48';
 
-  // Update guide
   const guide = $('draw-guide');
   guide.textContent = targetKana;
   guide.classList.add('hidden');
 
-  // Draw target on hidden canvas (wait for font)
   const hCanvas = $('hidden-canvas');
-  const hCtx = hCanvas.getContext('2d');
-
+  const hCtx    = hCanvas.getContext('2d');
   const drawHidden = () => {
     hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
-    hCtx.fillStyle = 'black';
-    hCtx.font = `bold 200px 'Noto Sans JP', sans-serif`;
-    hCtx.textAlign = 'center';
+    hCtx.fillStyle    = 'black';
+    hCtx.font         = `bold 200px 'Noto Sans JP', sans-serif`;
+    hCtx.textAlign    = 'center';
     hCtx.textBaseline = 'middle';
     hCtx.fillText(targetKana, hCanvas.width / 2, hCanvas.height / 2);
   };
+  document.fonts && document.fonts.ready
+    ? document.fonts.ready.then(drawHidden)
+    : setTimeout(drawHidden, 400);
 
-  // Wait for fonts to load before drawing
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(drawHidden);
-  } else {
-    setTimeout(drawHidden, 400);
-  }
-
-  // Remove old listeners to avoid stacking
   const newCanvas = canvas.cloneNode(true);
   canvas.parentNode.replaceChild(newCanvas, canvas);
-
   setupCanvasListeners(newCanvas);
 }
 
 function setupCanvasListeners(canvas) {
   let isDrawing = false;
-
   const getPos = (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
+    const rect  = canvas.getBoundingClientRect();
+    const scaleX = canvas.width  / rect.width;
     const scaleY = canvas.height / rect.height;
-    if (e.touches && e.touches[0]) {
-      return {
-        x: (e.touches[0].clientX - rect.left) * scaleX,
-        y: (e.touches[0].clientY - rect.top) * scaleY,
-      };
-    }
-    return {
-      x: (e.clientX - rect.left) * scaleX,
-      y: (e.clientY - rect.top) * scaleY,
-    };
+    const src = e.touches ? e.touches[0] : e;
+    return { x: (src.clientX - rect.left) * scaleX, y: (src.clientY - rect.top) * scaleY };
   };
-
   const startDraw = (e) => {
     e.preventDefault();
     const ctx = canvas.getContext('2d');
     const { x, y } = getPos(e);
-    ctx.beginPath();
-    ctx.moveTo(x, y);
+    ctx.beginPath(); ctx.moveTo(x, y);
     isDrawing = true;
   };
-
   const draw = (e) => {
     e.preventDefault();
     if (!isDrawing) return;
     const ctx = canvas.getContext('2d');
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 14;
-    ctx.strokeStyle = '#e11d48';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = 14; ctx.strokeStyle = '#e11d48';
     const { x, y } = getPos(e);
-    ctx.lineTo(x, y);
-    ctx.stroke();
+    ctx.lineTo(x, y); ctx.stroke();
   };
-
-  const endDraw = () => { isDrawing = false; };
+  const endDraw = () => isDrawing = false;
 
   canvas.addEventListener('mousedown',  startDraw);
   canvas.addEventListener('mousemove',  draw);
@@ -451,13 +697,10 @@ function setupCanvasListeners(canvas) {
   canvas.addEventListener('touchend',   endDraw);
 }
 
-// Clear button
 $('btn-clear').addEventListener('click', () => {
-  const canvas = $('draw-canvas');
-  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  $('draw-canvas').getContext('2d').clearRect(0, 0, 300, 300);
 });
 
-// Guide button (hold to show)
 const guideBtn = $('btn-guide');
 guideBtn.addEventListener('mousedown',  () => $('draw-guide').classList.remove('hidden'));
 guideBtn.addEventListener('mouseup',    () => $('draw-guide').classList.add('hidden'));
@@ -465,63 +708,40 @@ guideBtn.addEventListener('mouseleave', () => $('draw-guide').classList.add('hid
 guideBtn.addEventListener('touchstart', (e) => { e.preventDefault(); $('draw-guide').classList.remove('hidden'); });
 guideBtn.addEventListener('touchend',   () => $('draw-guide').classList.add('hidden'));
 
-// Validate button
 $('btn-validate').addEventListener('click', () => {
-  const canvas = $('draw-canvas');
+  const canvas  = $('draw-canvas');
   const hCanvas = $('hidden-canvas');
-  const userImg    = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-  const targetImg  = hCanvas.getContext('2d').getImageData(0, 0, hCanvas.width, hCanvas.height).data;
+  const userImg   = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  const targetImg = hCanvas.getContext('2d').getImageData(0, 0, hCanvas.width, hCanvas.height).data;
 
   let matches = 0, totalTarget = 0, falsePositives = 0;
-
   for (let i = 3; i < targetImg.length; i += 4) {
     const isTarget = targetImg[i] > 50;
-    const isUser   = userImg[i] > 50;
-    if (isTarget) {
-      totalTarget++;
-      if (isUser) matches++;
-    } else if (isUser) {
-      falsePositives++;
-    }
+    const isUser   = userImg[i]   > 50;
+    if (isTarget) { totalTarget++; if (isUser) matches++; }
+    else if (isUser) falsePositives++;
   }
-
-  // Guard against empty hidden canvas (font not loaded yet)
   if (totalTarget === 0) {
-    console.warn('Canvas oculto vacío — la fuente aún no ha cargado');
-    showFeedback('wrong');
-    shakeElement($('mode-draw'));
-    return;
+    console.warn('Canvas oculto vacío — fuente no cargada');
+    showFeedback('wrong'); shakeElement($('mode-draw')); return;
   }
-
-  const accuracy   = (matches / totalTarget) * 100;
+  const accuracy    = (matches / totalTarget) * 100;
   const cleanFactor = falsePositives / totalTarget;
-
-  // Tolerant thresholds for hand-drawn strokes
   if (accuracy > 25 && cleanFactor < 4.0) {
     handleAnswer(true);
   } else {
-    showFeedback('wrong');
-    shakeElement($('mode-draw'));
+    showFeedback('wrong'); shakeElement($('mode-draw'));
   }
 });
 
 /* ════════════════════════════════════════════════
-   AI SENSEI (in-game)
+   TIP PANEL — instantáneo, sin API
 ════════════════════════════════════════════════ */
-$('btn-ask-sensei').addEventListener('click', async () => {
-  $('btn-ask-sensei').classList.add('hidden');
-  $('ai-loading-game').classList.remove('hidden');
-
+$('btn-ask-sensei').addEventListener('click', () => {
   const item = state.deck[state.index];
-  const tip = await getAiTip(item);
+  const tip  = getTip(item);
 
-  $('ai-loading-game').classList.add('hidden');
-
-  if (!tip) {
-    $('btn-ask-sensei').classList.remove('hidden');
-    return;
-  }
-
+  $('btn-ask-sensei').classList.add('hidden');
   $('tip-mnemonic-text').textContent = tip.mnemotecnia;
 
   const exDiv = $('tip-examples');
@@ -532,7 +752,6 @@ $('btn-ask-sensei').addEventListener('click', async () => {
     el.innerHTML = `<strong>${ex.palabra}</strong><span>${ex.significado}</span>`;
     exDiv.appendChild(el);
   });
-
   $('ai-tip-panel').classList.remove('hidden');
 });
 
@@ -542,106 +761,50 @@ $('btn-ask-sensei').addEventListener('click', async () => {
 function renderLibrary() {
   const grid = $('library-grid');
   grid.innerHTML = '';
-
   KATAKANA.forEach((item, i) => {
     const btn = document.createElement('button');
     btn.className = 'lib-card';
-    btn.dataset.index = i;
     btn.innerHTML = `<span class="lib-kana">${item.kana}</span><span class="lib-romaji">${item.romaji}</span>`;
-    btn.addEventListener('click', () => selectLibraryCard(i, btn));
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lib-card').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const tip = getTip(item);
+      $('detail-kana').textContent    = item.kana;
+      $('detail-romaji').textContent  = item.romaji.toUpperCase();
+      $('detail-mnemonic').textContent = `"${tip.mnemotecnia}"`;
+      const exDiv = $('detail-examples');
+      exDiv.innerHTML = '';
+      tip.ejemplos.forEach(ex => {
+        const el = document.createElement('div');
+        el.className = 'detail-example';
+        el.innerHTML = `<strong>${ex.palabra}</strong><span>${ex.significado}</span>`;
+        exDiv.appendChild(el);
+      });
+      $('library-loading').classList.add('hidden');
+      $('library-detail').classList.remove('hidden');
+    });
     grid.appendChild(btn);
   });
-}
-
-async function selectLibraryCard(index, btn) {
-  // Toggle active
-  document.querySelectorAll('.lib-card').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
-
-  $('library-detail').classList.add('hidden');
-  $('library-loading').classList.remove('hidden');
-
-  const item = KATAKANA[index];
-
-  if (!state.aiEnabled) {
-    $('library-loading').classList.add('hidden');
-    showStaticDetail(item);
-    return;
-  }
-
-  const tip = await getAiTip(item);
-  $('library-loading').classList.add('hidden');
-
-  if (!tip) {
-    showStaticDetail(item);
-    return;
-  }
-
-  $('detail-kana').textContent = item.kana;
-  $('detail-romaji').textContent = item.romaji.toUpperCase();
-  $('detail-mnemonic').textContent = `"${tip.mnemotecnia}"`;
-
-  const exDiv = $('detail-examples');
-  exDiv.innerHTML = '';
-  tip.ejemplos.forEach(ex => {
-    const el = document.createElement('div');
-    el.className = 'detail-example';
-    el.innerHTML = `<strong>${ex.palabra}</strong><span>${ex.significado}</span>`;
-    exDiv.appendChild(el);
-  });
-
-  $('library-detail').classList.remove('hidden');
-}
-
-function showStaticDetail(item) {
-  $('detail-kana').textContent = item.kana;
-  $('detail-romaji').textContent = item.romaji.toUpperCase();
-  $('detail-mnemonic').textContent = 'Conecta tu API Key de Anthropic para obtener mnemotecnias y ejemplos con IA.';
-  $('detail-examples').innerHTML = '';
-  $('library-detail').classList.remove('hidden');
 }
 
 /* ════════════════════════════════════════════════
    NAVIGATION
 ════════════════════════════════════════════════ */
-// Menu cards
 document.querySelectorAll('.menu-card').forEach(card => {
   card.addEventListener('click', () => {
     const mode = card.dataset.mode;
-    if (mode === 'library') {
-      renderLibrary();
-      showView('library');
-    } else {
-      initGame(mode);
-    }
+    if (mode === 'library') { renderLibrary(); showView('library'); }
+    else initGame(mode);
   });
 });
 
-// Back buttons
 document.querySelectorAll('.btn-back').forEach(btn => {
-  btn.addEventListener('click', () => {
-    stopTimer();
-    showView(btn.dataset.target);
-  });
+  btn.addEventListener('click', () => { stopTimer(); showView(btn.dataset.target); });
 });
 
-// End screen back
-document.querySelector('#view-end .btn-primary').addEventListener('click', () => {
-  showView('menu');
-});
+document.querySelector('#view-end .btn-primary').addEventListener('click', () => showView('menu'));
 
 /* ════════════════════════════════════════════════
    INIT
 ════════════════════════════════════════════════ */
-loadApiKey();
-
-if (!state.aiEnabled) {
-  // Show API modal on first visit
-  const hasVisited = localStorage.getItem('sakura_visited');
-  if (!hasVisited) {
-    localStorage.setItem('sakura_visited', '1');
-    setTimeout(showApiModal, 500);
-  }
-}
-
 showView('menu');
