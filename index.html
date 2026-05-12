@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>カタカナ — Sakura Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     API KEY MODAL
+════════════════════════════════════════════════ -->
+<div id="api-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-kana">桜</div>
+    <h2>Sakura Sensei necesita tu llave</h2>
+    <p>Ingresa tu API Key de Anthropic para activar las sugerencias de Sakura Sensei con IA.</p>
+    <input type="password" id="api-key-input" placeholder="sk-ant-..." autocomplete="off" />
+    <div class="modal-actions">
+      <button id="api-key-save" class="btn-primary">Activar Sensei</button>
+      <button id="api-key-skip" class="btn-ghost">Continuar sin IA</button>
+    </div>
+    <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener" class="modal-link">
+      ¿Dónde obtengo mi API Key? →
+    </a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     MENU
+════════════════════════════════════════════════ -->
+<div id="view-menu" class="view active">
+  <div class="menu-bg-decoration"></div>
+  <header class="menu-header">
+    <div class="menu-title-block">
+      <span class="menu-kana-hero">カタカナ</span>
+      <h1 class="menu-title">Sakura Mastery</h1>
+      <p class="menu-subtitle">AI Edition — Domina el alfabeto japonés</p>
+    </div>
+  </header>
+
+  <nav class="menu-grid">
+    <button class="menu-card" data-mode="library">
+      <span class="card-icon">辞</span>
+      <span class="card-label">Librería Sakura</span>
+      <span class="card-sub">Diccionario con IA</span>
+    </button>
+    <button class="menu-card" data-mode="learn">
+      <span class="card-icon">学</span>
+      <span class="card-label">Aprender</span>
+      <span class="card-sub">Paso a paso</span>
+    </button>
+    <button class="menu-card" data-mode="quiz_choice">
+      <span class="card-icon">択</span>
+      <span class="card-label">Modo Selección</span>
+      <span class="card-sub">Identificación veloz</span>
+    </button>
+    <button class="menu-card" data-mode="quiz_romaji">
+      <span class="card-icon">音</span>
+      <span class="card-label">Modo Romaji</span>
+      <span class="card-sub">Escribe el sonido</span>
+    </button>
+    <button class="menu-card card-featured" data-mode="quiz_draw">
+      <span class="card-icon">筆</span>
+      <div>
+        <span class="card-label">Modo Caligrafía AI</span>
+        <span class="card-sub">Dibuja y domina los trazos</span>
+      </div>
+    </button>
+  </nav>
+
+  <footer class="menu-footer">
+    <button id="btn-api-settings" class="btn-ghost small">⚙ Configurar API Key</button>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     LIBRARY
+════════════════════════════════════════════════ -->
+<div id="view-library" class="view hidden">
+  <div class="game-topbar">
+    <button class="btn-back" data-target="menu">← Volver</button>
+    <span class="topbar-hint">Toca un carácter para consultar a Sakura Sensei</span>
+  </div>
+
+  <div id="library-grid" class="library-grid"></div>
+
+  <div id="library-detail" class="library-detail hidden">
+    <div class="detail-header">
+      <span id="detail-kana" class="detail-kana-big"></span>
+      <div>
+        <span id="detail-romaji" class="detail-romaji"></span>
+        <span class="detail-label">Sabiduría de Sakura Sensei</span>
+      </div>
+    </div>
+    <p id="detail-mnemonic" class="detail-mnemonic"></p>
+    <div id="detail-examples" class="detail-examples"></div>
+  </div>
+
+  <div id="library-loading" class="ai-loading hidden">
+    <div class="spinner"></div>
+    <span>Sensei está pensando...</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     GAME VIEW (shared)
+════════════════════════════════════════════════ -->
+<div id="view-game" class="view hidden">
+  <div class="game-topbar">
+    <button class="btn-back" data-target="menu">⌂</button>
+    <div class="topbar-stats">
+      <div id="timer-display" class="stat-pill timer">60s</div>
+      <div id="score-display" class="stat-pill score">Puntos: 0</div>
+    </div>
+  </div>
+
+  <div class="game-body">
+    <div class="game-prompt-area">
+      <span id="game-subprompt" class="game-subprompt"></span>
+      <span id="game-prompt" class="game-prompt"></span>
+    </div>
+
+    <!-- LEARN MODE -->
+    <div id="mode-learn" class="mode-panel hidden">
+      <div class="learn-card">
+        <span id="learn-romaji" class="learn-romaji"></span>
+        <button id="btn-learn-next" class="btn-primary large">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- CHOICE MODE -->
+    <div id="mode-choice" class="mode-panel hidden">
+      <div id="choice-grid" class="choice-grid"></div>
+    </div>
+
+    <!-- ROMAJI MODE -->
+    <div id="mode-romaji" class="mode-panel hidden">
+      <input id="romaji-input" class="romaji-input" type="text" placeholder="..." autocomplete="off" autocorrect="off" spellcheck="false" />
+    </div>
+
+    <!-- DRAW MODE -->
+    <div id="mode-draw" class="mode-panel hidden">
+      <div class="draw-wrapper">
+        <div class="canvas-container">
+          <div id="draw-guide" class="draw-guide hidden"></div>
+          <canvas id="draw-canvas" width="300" height="300"></canvas>
+          <canvas id="hidden-canvas" width="300" height="300" style="display:none"></canvas>
+          <div class="canvas-controls">
+            <button id="btn-clear" title="Borrar">✕</button>
+            <button id="btn-guide" title="Ver guía">👁</button>
+          </div>
+        </div>
+        <button id="btn-validate" class="btn-primary large">✦ Validar Trazo</button>
+      </div>
+    </div>
+
+    <!-- AI SENSEI SECTION -->
+    <div class="ai-section">
+      <button id="btn-ask-sensei" class="btn-sensei hidden">✦ Consultar a Sakura Sensei</button>
+      <div id="ai-loading-game" class="ai-loading hidden">
+        <div class="spinner"></div>
+        <span>Sensei está pensando...</span>
+      </div>
+      <div id="ai-tip-panel" class="ai-tip-panel hidden">
+        <div class="tip-mnemonic">
+          <span class="tip-icon">桜</span>
+          <div>
+            <strong>Mnemotecnia</strong>
+            <p id="tip-mnemonic-text"></p>
+          </div>
+        </div>
+        <div id="tip-examples" class="tip-examples"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     END SCREEN
+════════════════════════════════════════════════ -->
+<div id="view-end" class="view hidden">
+  <div class="end-card">
+    <div class="end-kana">終</div>
+    <h2>Sesión Finalizada</h2>
+    <div id="end-score" class="end-score">0</div>
+    <div id="end-ai-msg" class="end-ai-msg">
+      <div class="spinner"></div>
+    </div>
+    <button class="btn-primary large" data-target="menu">Volver al Jardín</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     FEEDBACK OVERLAY
+════════════════════════════════════════════════ -->
+<div id="feedback-overlay" class="feedback-overlay hidden">
+  <span id="feedback-symbol"></span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
